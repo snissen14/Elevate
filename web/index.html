@@ -425,6 +425,44 @@ body {
 }
 .acct-social:hover { background: #F8F9FA; border-color: #D0D1D2; }
 
+/* Home: Build My Boat Lift video feature, laid out like tesla.com's FSD card */
+.lift-feature { background: #fff; padding: 48px 48px 24px; }
+.lift-feature-card {
+  max-width: 2200px; margin: 0 auto; background: #F4F4F4; border-radius: 12px; overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1.5fr; align-items: stretch; min-height: 560px;
+}
+.lift-feature-text { padding: 48px; display: flex; flex-direction: column; }
+.lift-feature-text h2 {
+  font-size: clamp(34px, 2.6vw, 52px); font-weight: 600; letter-spacing: -1px; line-height: 1.12;
+  color: #171A20; margin: 0;
+}
+.lift-feature-text h2 span { color: #3E6AE1; }
+.lift-feature-sub { font-size: 16px; color: #5C5E62; margin: 10px 0 0; }
+.lift-feature-stats { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 44px 0 40px; }
+.lift-feature-value { font-size: clamp(32px, 2.2vw, 44px); font-weight: 500; letter-spacing: -1px; line-height: 1.1; color: #171A20; }
+.lift-feature-label { font-size: 15px; color: #5C5E62; margin-top: 6px; }
+.lift-feature-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.lift-btn-dark, .lift-btn-light {
+  min-width: 200px; padding: 11px 24px; border-radius: 4px; font-size: 14px; font-weight: 500;
+  text-align: center; text-decoration: none; transition: background 0.15s;
+}
+.lift-btn-dark { background: #171A20; color: #fff; }
+.lift-btn-dark:hover { background: #000; }
+.lift-btn-light { background: #fff; color: #171A20; }
+.lift-btn-light:hover { background: #E8E8E8; }
+.lift-feature-media { position: relative; min-height: 320px; background: #000; }
+.lift-feature-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1080px) {
+  .lift-feature-card { grid-template-columns: 1fr; min-height: 0; }
+  .lift-feature-media { aspect-ratio: 16 / 9; min-height: 0; }
+}
+@media (max-width: 768px) {
+  .lift-feature { padding: 32px 16px 16px; }
+  .lift-feature-text { padding: 32px 24px; }
+  .lift-feature-text h2 { font-size: 30px; }
+  .lift-btn-dark, .lift-btn-light { min-width: 0; flex: 1; }
+}
+
 /* App showcase section */
 .app-showcase {
   background: #fff; padding: 80px 48px; overflow: hidden;
@@ -1486,63 +1524,24 @@ body {
     </div>
   </div>
 
-  <!-- New Products & Bestsellers -->
-  <section class="nb">
-    <div class="nb-inner">
-      <h2>New Products &amp; Bestsellers</h2>
-      <div class="nb-grid">
-        <div class="nb-card">
-          <a class="nb-media" href="#" data-nb-pdp="Large Nylon Folding Dock Cleat — 9&quot; Flip-Up Safety Cleat">
-            <img class="nb-img on" src="https://cdn.shopify.com/s/files/1/0327/9637/7226/files/Bigger_cleat_cover_photo.png?v=1743702484&width=1200" alt="Large Nylon Folding Dock Cleat — 9&quot; Flip-Up Safety Cleat" loading="lazy">
-            <span class="nb-badge">New</span>
-          </a>
-          <div class="nb-body">
-            <a class="nb-title" href="#" data-nb-pdp="Large Nylon Folding Dock Cleat — 9&quot; Flip-Up Safety Cleat">Large Nylon Folding Dock Cleat</a>
-            <p class="nb-desc">9&Prime; black nylon flip-up safety cleat. Folds flat so nothing snags on the dock.</p>
-            <a class="nb-reviews" href="#" data-nb-pdp="Large Nylon Folding Dock Cleat — 9&quot; Flip-Up Safety Cleat" aria-label="Rated 5 out of 5, 8 reviews" data-rating="5"><span class="nb-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>8 Reviews</a>
-            <div class="nb-price">$34.50</div>
-          </div>
-          <button type="button" class="nb-btn" data-nb-add="Large Nylon Folding Dock Cleat — 9&quot; Flip-Up Safety Cleat" data-nb-price="$34.50"><span>Add to Cart</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg></button>
+  <!-- Build My Boat Lift video feature (Tesla FSD-style card) -->
+  <section class="lift-feature">
+    <div class="lift-feature-card">
+      <div class="lift-feature-text">
+        <h2>Ready To Build The Perfect <span>Boat Lift For Your Waterfront?</span></h2>
+        <p class="lift-feature-sub">Ours is built for one boat. Yours.</p>
+        <div class="lift-feature-stats">
+          <div><div class="lift-feature-value">25+</div><div class="lift-feature-label">Years of Experience</div></div>
+          <div><div class="lift-feature-value">100%</div><div class="lift-feature-label">Manufactured In-House</div></div>
+          <div><div class="lift-feature-value">Custom</div><div class="lift-feature-label">Built to Your Boat</div></div>
         </div>
-        <div class="nb-card">
-          <a class="nb-media" href="#" data-nb-pdp="Gem Remotes GR1: Wireless Boat Lift Remote">
-            <img class="nb-img on" src="https://cdn.shopify.com/s/files/1/0327/9637/7226/files/gemwebpic1.png?v=1693575658&width=1200" alt="Gem Remotes GR1: Wireless Boat Lift Remote" loading="lazy">
-            <span class="nb-badge">New</span>
-          </a>
-          <div class="nb-body">
-            <a class="nb-title" href="#" data-nb-pdp="Gem Remotes GR1: Wireless Boat Lift Remote">Gem Remotes GR1 Wireless Remote</a>
-            <p class="nb-desc">Wireless control for any electric lift motor. Includes a 3-button handheld transmitter.</p>
-            <a class="nb-reviews" href="#" data-nb-pdp="Gem Remotes GR1: Wireless Boat Lift Remote" aria-label="Rated 5 out of 5, 4 reviews" data-rating="5"><span class="nb-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>4 Reviews</a>
-            <div class="nb-price">$579.99</div>
-          </div>
-          <button type="button" class="nb-btn" data-nb-add="Gem Remotes GR1: Wireless Boat Lift Remote" data-nb-price="$579.99"><span>Add to Cart</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg></button>
+        <div class="lift-feature-btns">
+          <a class="lift-btn-dark" href="#build">I'm Ready To Build</a>
+          <a class="lift-btn-light" href="#learn-lifts">Learn More</a>
         </div>
-        <div class="nb-card">
-          <a class="nb-media" href="#" data-nb-pdp="Galvanized Boat Lift Guide Posts">
-            <img class="nb-img on" src="https://cdn.shopify.com/s/files/1/0327/9637/7226/files/Guidepole_Galvanized_main_pic.png?v=1751889800&width=1200" alt="Galvanized Boat Lift Guide Posts" loading="lazy">
-            
-          </a>
-          <div class="nb-body">
-            <a class="nb-title" href="#" data-nb-pdp="Galvanized Boat Lift Guide Posts">Galvanized Guide Posts</a>
-            <p class="nb-desc">Heavy-duty galvanized guide poles. Fits I-beam cradles with a 2.5&Prime;&ndash;4&Prime; flange.</p>
-            <a class="nb-reviews" href="#" data-nb-pdp="Galvanized Boat Lift Guide Posts" aria-label="Rated 5 out of 5, 2 reviews" data-rating="5"><span class="nb-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>2 Reviews</a>
-            <div class="nb-price">From $65.95</div>
-          </div>
-          <button type="button" class="nb-btn" data-nb-add="Galvanized Boat Lift Guide Posts" data-nb-price="From $65.95"><span>Add to Cart</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg></button>
-        </div>
-        <div class="nb-card">
-          <a class="nb-media" href="#" data-nb-pdp="1/4&quot; Marine Grade Boat Lift Cable/PWC Lift Cable">
-            <img class="nb-img on" src="https://cdn.shopify.com/s/files/1/0327/9637/7226/files/Cablepic1.png?v=1754483550&width=1200" alt="1/4&quot; Marine Grade Boat Lift Cable/PWC Lift Cable" loading="lazy">
-            
-          </a>
-          <div class="nb-body">
-            <a class="nb-title" href="#" data-nb-pdp="1/4&quot; Marine Grade Boat Lift Cable/PWC Lift Cable">1/4&Prime; Marine Grade Lift Cable</a>
-            <p class="nb-desc">Premium boat and PWC lift cable in galvanized or stainless steel.</p>
-            <a class="nb-reviews" href="#" data-nb-pdp="1/4&quot; Marine Grade Boat Lift Cable/PWC Lift Cable" aria-label="Rated 5 out of 5, 1 review" data-rating="5"><span class="nb-stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>1 Review</a>
-            <div class="nb-price">From $9.90</div>
-          </div>
-          <button type="button" class="nb-btn" data-nb-add="1/4&quot; Marine Grade Boat Lift Cable/PWC Lift Cable" data-nb-price="From $9.90"><span>Add to Cart</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg></button>
-        </div>
+      </div>
+      <div class="lift-feature-media">
+        <video autoplay muted loop playsinline preload="metadata" src="Build%20My%20Boat%20Lift%20(Header).m4v"></video>
       </div>
     </div>
   </section>
