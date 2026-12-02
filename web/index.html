@@ -441,6 +441,57 @@ body {
 }
 .acct-social:hover { background: #F8F9FA; border-color: #D0D1D2; }
 
+/* Home: product card carousel, laid out like tesla.com's vehicle cards */
+.pc-section { background: #fff; padding: 24px 0 40px; }
+.pc-viewport { position: relative; }
+.pc-track {
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
+  scroll-padding: 0 48px; padding: 0 48px; scrollbar-width: none; scroll-behavior: smooth;
+}
+.pc-track::-webkit-scrollbar { display: none; }
+.pc-card {
+  position: relative; flex: 0 0 calc((100% - 96px - 20px) / 2.06); scroll-snap-align: start;
+  height: clamp(420px, 26vw, 600px); border-radius: 8px; overflow: hidden;
+  background-color: #222; background-size: cover; color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between; padding: 36px;
+}
+.pc-card::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.55) 100%);
+}
+.pc-eyebrow, .pc-bottom { position: relative; }
+.pc-eyebrow { font-size: 15px; font-weight: 500; letter-spacing: 0.2px; }
+.pc-title { font-size: clamp(36px, 2.6vw, 52px); font-weight: 600; letter-spacing: -0.5px; line-height: 1.1; margin: 0; }
+.pc-sub { display: inline-block; margin-top: 6px; font-size: 18px; color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.pc-btns { display: flex; gap: 8px; margin-top: 30px; flex-wrap: wrap; }
+.pc-btn {
+  min-width: 128px; padding: 10px 24px; border-radius: 4px; font-size: 14px; font-weight: 500;
+  text-align: center; text-decoration: none; transition: background 0.15s;
+}
+.pc-btn-primary { background: #3E6AE1; color: #fff; }
+.pc-btn-primary:hover { background: #3457B1; }
+.pc-btn-light { background: #fff; color: #171A20; }
+.pc-btn-light:hover { background: #EEEEEE; }
+.pc-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 40px; height: 40px; border-radius: 4px; border: none; cursor: pointer;
+  background: rgba(255,255,255,0.9); color: #171A20; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12); transition: opacity 0.2s, background 0.15s;
+}
+.pc-arrow:hover { background: #fff; }
+.pc-arrow svg { width: 22px; height: 22px; }
+.pc-prev { left: 60px; } .pc-next { right: 60px; }
+.pc-arrow[disabled] { opacity: 0; pointer-events: none; }
+.pc-dots { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
+.pc-dot { width: 9px; height: 9px; border-radius: 50%; border: none; padding: 0; background: #D0D1D2; cursor: pointer; transition: background 0.2s; }
+.pc-dot.on { background: #171A20; }
+@media (max-width: 900px) {
+  .pc-track { padding: 0 16px; scroll-padding: 0 16px; gap: 12px; }
+  .pc-card { flex-basis: 86%; height: 480px; padding: 24px; }
+  .pc-arrow { display: none; }
+  .pc-btn { flex: 1; }
+}
+
 /* Home: Build My Boat Lift video feature, laid out like tesla.com's FSD card */
 .lift-feature { background: #fff; padding: 48px 48px 24px; }
 .lift-feature-card {
@@ -1552,38 +1603,60 @@ body {
     </div>
   </section>
 
-  <!-- App Showcase Section -->
-  <section class="app-showcase">
-    <div class="app-showcase-inner">
-      <div class="app-showcase-text">
-        <span class="app-badge">New</span>
-        <h2>Take Control, Be the Captain On and Off the Boat</h2>
-        <p class="app-sub">Manage your boat lift from anywhere with the Elevate app. Monitor status, control your lift, and get maintenance alerts — all from your phone.</p>
-        <div class="app-showcase-stats">
-          <div>
-            <div class="app-stat-value">100%</div>
-            <div class="app-stat-label">Remote Control</div>
-          </div>
-          <div>
-            <div class="app-stat-value">24/7</div>
-            <div class="app-stat-label">Lift Monitoring</div>
+  <!-- Product card carousel (tesla.com vehicle-card style) -->
+  <section class="pc-section" aria-label="Products">
+    <div class="pc-viewport">
+      <div class="pc-track" id="pcTrack">
+      <article class="pc-card" style="background-image:url('boat-lift-card.jpg'); background-position:center 55%;">
+        <div class="pc-eyebrow">Built To Your Boat</div>
+        <div class="pc-bottom">
+          <h3 class="pc-title">Custom Boat Lift</h3>
+          <a class="pc-sub" href="#build">Request a Quote</a>
+          <div class="pc-btns">
+            <a class="pc-btn pc-btn-primary" href="#build">Design Yours</a>
+            <a class="pc-btn pc-btn-light" href="#learn-lifts">Learn More</a>
           </div>
         </div>
-        <div class="app-showcase-btns">
-          <a class="app-btn-dark" href="#app-plans">Get the App</a>
-          <a class="app-btn-outline" href="#learn">Learn More</a>
+      </article>
+      <article class="pc-card" style="background-image:url('More%20time%20on%20water.jpg'); background-position:center 60%;">
+        <div class="pc-eyebrow">Smart Lift Control</div>
+        <div class="pc-bottom">
+          <h3 class="pc-title">Elevate Remote</h3>
+          <a class="pc-sub" href="#config">Starting at $599</a>
+          <div class="pc-btns">
+            <a class="pc-btn pc-btn-primary" href="#config">Order Now</a>
+            <a class="pc-btn pc-btn-light" href="#learn">Learn More</a>
+          </div>
         </div>
+      </article>
+      <article class="pc-card" style="background-image:url('Custom%20cradle.jpg'); background-position:center 62%;">
+        <div class="pc-eyebrow">Lift Systems</div>
+        <div class="pc-bottom">
+          <h3 class="pc-title">Elevate Lift Motors</h3>
+          <a class="pc-sub" href="#motors">Starting at $1,450</a>
+          <div class="pc-btns">
+            <a class="pc-btn pc-btn-primary" href="#motors">Order Now</a>
+            <a class="pc-btn pc-btn-light" href="#hardware">Shop All</a>
+          </div>
+        </div>
+      </article>
+      <article class="pc-card" style="background-image:url('team-card.jpg'); background-position:center 30%;">
+        <div class="pc-eyebrow">Expert Guidance</div>
+        <div class="pc-bottom">
+          <h3 class="pc-title">Plan With Our Team</h3>
+          <a class="pc-sub" href="#contact">Get Personal Help</a>
+          <div class="pc-btns">
+            <a class="pc-btn pc-btn-primary" href="#contact">Contact Us</a>
+            <a class="pc-btn pc-btn-light" href="#build">Request a Quote</a>
+          </div>
+        </div>
+      </article>
       </div>
-      <div class="app-showcase-media">
-        <div class="app-video-block">
-          <div class="app-media-play">
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          </div>
-        </div>
-      </div>
+      <button class="pc-arrow pc-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="pc-arrow pc-next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 18 6-6-6-6"/></svg></button>
     </div>
+    <div class="pc-dots" id="pcDots"></div>
   </section>
-
 
   <!-- Free Trial Section -->
   <section style="background:#fff; padding:80px 40px;">
@@ -5519,6 +5592,44 @@ document.addEventListener('click', function(e) {
     setTimeout(function() { add.classList.remove('added'); label.textContent = 'Add to Cart'; }, 1400);
   }
 }, true);
+
+// ── Home: product card carousel ──
+(function() {
+  var track = document.getElementById('pcTrack');
+  if (!track) return;
+  var cards = [].slice.call(track.children);
+  var dotsWrap = document.getElementById('pcDots');
+  var prev = track.parentNode.querySelector('.pc-prev'), next = track.parentNode.querySelector('.pc-next');
+  var dots = cards.map(function(c, i) {
+    var d = document.createElement('button');
+    d.type = 'button'; d.className = 'pc-dot'; d.setAttribute('aria-label', 'Go to card ' + (i + 1));
+    d.addEventListener('click', function() { go(i); });
+    dotsWrap.appendChild(d); return d;
+  });
+  function maxScroll() { return track.scrollWidth - track.clientWidth; }
+  function current() {
+    var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0, best = 0, bestD = Infinity;
+    cards.forEach(function(c, i) { var dd = Math.abs(c.offsetLeft - pad - track.scrollLeft); if (dd < bestD) { bestD = dd; best = i; } });
+    if (track.scrollLeft >= maxScroll() - 4) best = cards.length - 1;
+    return best;
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    var pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    track.scrollTo({ left: Math.min(cards[i].offsetLeft - pad, maxScroll()), behavior: 'smooth' });
+  }
+  function sync() {
+    var c = current();
+    dots.forEach(function(d, i) { d.classList.toggle('on', i === c); });
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft >= maxScroll() - 4;
+  }
+  prev.addEventListener('click', function() { go(current() - 1); });
+  next.addEventListener('click', function() { go(track.scrollLeft >= maxScroll() - 4 ? cards.length - 1 : current() + 1); });
+  track.addEventListener('scroll', function() { window.requestAnimationFrame(sync); }, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+})();
 
 // ── Hover-based mega dropdowns (desktop) ──
 var megaTimer = null;
