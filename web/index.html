@@ -119,6 +119,16 @@ body {
   .mega-dropdown, .mega-content, .mega-backdrop { transition: none !important; }
 }
 
+/* Text-only menu columns (Resources), laid out like tesla.com's Discover menu */
+.mega-links { display: flex; justify-content: center; padding: 24px 48px 40px; }
+.mega-links-col { width: 245px; display: flex; flex-direction: column; align-items: flex-start; }
+.mega-links-head { font-size: 13px; color: #5C5E62; margin-bottom: 18px; }
+.mega-links-col a {
+  font-size: 13px; font-weight: 600; color: #171A20; text-decoration: none;
+  padding: 6px 0; margin-bottom: 4px; border-bottom: 2px solid transparent; transition: border-color 0.15s;
+}
+.mega-links-col a:hover { border-bottom-color: #171A20; }
+
 .mega-inner {
   max-width: 1200px; margin: 0 auto; padding: 0 56px;
   display: flex; gap: 56px;
@@ -4145,26 +4155,28 @@ body {
 <div class="mega-panel" id="megaPanelResources">
   <div class="mega-backdrop" id="megaBackdropResources"></div>
   <div class="mega-dropdown">
-    <div style="max-width:900px; margin:0 auto; padding:36px 40px;">
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;">
-        <a href="#" style="text-decoration:none; text-align:center; display:flex; flex-direction:column; gap:12px;">
-          <div style="height:240px; border-radius:18px; overflow:hidden; transition:transform 0.2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-            <img src="icon_installation_help.png" alt="Installation Help" style="width:100%; height:100%; object-fit:cover;">
-          </div>
-          <div style="font-size:15px; font-weight:600; color:#171A20;">Installation Help</div>
-        </a>
-        <a href="#contact" style="text-decoration:none; text-align:center; display:flex; flex-direction:column; gap:12px;">
-          <div style="height:240px; border-radius:18px; overflow:hidden; transition:transform 0.2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-            <img src="icon_contact_us.png" alt="Support" style="width:100%; height:100%; object-fit:cover;">
-          </div>
-          <div style="font-size:15px; font-weight:600; color:#171A20;">Support</div>
-        </a>
-        <a href="#app-plans" style="text-decoration:none; text-align:center; display:flex; flex-direction:column; gap:12px;">
-          <div style="height:240px; border-radius:18px; overflow:hidden; transition:transform 0.2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-            <img src="icon_app_management.png" alt="App Management" style="width:100%; height:100%; object-fit:cover;">
-          </div>
-          <div style="font-size:15px; font-weight:600; color:#171A20;">App Management</div>
-        </a>
+    <div class="mega-links">
+      <div class="mega-links-col">
+        <div class="mega-links-head">Resources</div>
+        <a href="#">Installation Help</a>
+        <a href="#">Manuals &amp; Wiring Diagrams</a>
+        <a href="#">How-To Videos</a>
+        <a href="#app-plans">App &amp; Firmware Updates</a>
+        <a href="#">Compare Models</a>
+        <a href="#">Warranty Policy</a>
+      </div>
+      <div class="mega-links-col">
+        <div class="mega-links-head">Support</div>
+        <a href="#contact">Contact Support</a>
+        <a href="#">Find a Dealer</a>
+        <a href="#build">Request a Quote</a>
+        <a href="#account">Manage My Order</a>
+      </div>
+      <div class="mega-links-col">
+        <div class="mega-links-head">Company</div>
+        <a href="#our-story">Our Story</a>
+        <a href="#app-plans">Elevate App</a>
+        <a href="#contact">Contact Us</a>
       </div>
     </div>
   </div>
