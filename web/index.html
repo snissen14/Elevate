@@ -136,10 +136,10 @@ body {
 
 .mega-products {
   /* Tesla's grid: four tiles per row, wrapping onto a second row */
-  display: grid; grid-template-columns: repeat(4, 220px); column-gap: 24px; row-gap: 28px;
+  display: grid; grid-template-columns: repeat(var(--cols, 4), 220px); column-gap: 24px; row-gap: 28px;
   align-content: start;
 }
-@media (max-width: 1280px) { .mega-products { grid-template-columns: repeat(4, 180px); column-gap: 12px; } }
+@media (max-width: 1280px) { .mega-products { grid-template-columns: repeat(var(--cols, 4), 180px); column-gap: 12px; } }
 
 /* Tesla-style product tiles: picture, name, underlined Learn / Order links */
 .mega-product-card {
@@ -1556,7 +1556,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open>
@@ -1845,7 +1845,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -1955,7 +1955,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -2134,7 +2134,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -2164,7 +2164,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -2216,7 +2216,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -2320,7 +2320,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -2505,7 +2505,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -2695,7 +2695,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -2807,7 +2807,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -3050,7 +3050,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -3100,7 +3100,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -3139,7 +3139,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -3177,7 +3177,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -3215,7 +3215,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -3291,7 +3291,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -3436,7 +3436,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -3645,7 +3645,7 @@ body {
         <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
         <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
-        <a class="nav-dropdown-trigger" href="#hardware">Shop</a>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
       </div>
       <div class="home-nav-right">
         <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
@@ -3954,38 +3954,19 @@ body {
 <div class="mega-panel" id="megaPanelShop">
   <div class="mega-backdrop" id="megaBackdropShop"></div>
   <div class="mega-dropdown">
-    <div style="max-width:1100px; margin:0 auto; padding:36px 40px;">
-      <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:16px;">
-        <a href="#qs-lifts" style="text-decoration:none; text-align:center; display:flex; flex-direction:column; gap:12px;">
-          <div style="height:240px; border-radius:18px; overflow:hidden; transition:transform 0.2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-            <img src="icon_lift_systems.png" alt="Lift Systems" style="width:100%; height:100%; object-fit:cover;">
-          </div>
-          <div style="font-size:15px; font-weight:600; color:#171A20;">Lift Systems</div>
-        </a>
-        <a href="#qs-structure" style="text-decoration:none; text-align:center; display:flex; flex-direction:column; gap:12px;">
-          <div style="height:240px; border-radius:18px; overflow:hidden; transition:transform 0.2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-            <img src="icon_structure.png" alt="Structure" style="width:100%; height:100%; object-fit:cover;">
-          </div>
-          <div style="font-size:15px; font-weight:600; color:#171A20;">Structure</div>
-        </a>
-        <a href="#qs-docking" style="text-decoration:none; text-align:center; display:flex; flex-direction:column; gap:12px;">
-          <div style="height:240px; border-radius:18px; overflow:hidden; transition:transform 0.2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-            <img src="icon_docking.png" alt="Docking" style="width:100%; height:100%; object-fit:cover;">
-          </div>
-          <div style="font-size:15px; font-weight:600; color:#171A20;">Docking</div>
-        </a>
-        <a href="#qs-access" style="text-decoration:none; text-align:center; display:flex; flex-direction:column; gap:12px;">
-          <div style="height:240px; border-radius:18px; overflow:hidden; transition:transform 0.2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-            <img src="icon_water_access.png" alt="Water Access" style="width:100%; height:100%; object-fit:cover;">
-          </div>
-          <div style="font-size:15px; font-weight:600; color:#171A20;">Water Access</div>
-        </a>
-        <a href="#hardware" style="text-decoration:none; text-align:center; display:flex; flex-direction:column; gap:12px;">
-          <div style="height:240px; border-radius:18px; overflow:hidden; transition:transform 0.2s;" onmouseenter="this.style.transform='scale(1.03)'" onmouseleave="this.style.transform='scale(1)'">
-            <img src="icon_shop_all.png" alt="Shop All" style="width:100%; height:100%; object-fit:cover;">
-          </div>
-          <div style="font-size:15px; font-weight:600; color:#3E6AE1;">Shop All</div>
-        </a>
+    <div class="mega-inner">
+      <div class="mega-products">
+        <div class="mega-product-card">
+          <a href="#hardware" class="mega-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5.5C4.5 4 7.5 4 12 6c4.5-2 7.5-2 10-.5V19c-2.5-1.5-5.5-1.5-10 .5-4.5-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/><circle cx="7" cy="10.5" r="1.6"/><path d="M15 9.5h4M15 12.5h4M5 15h4"/></svg></a>
+          <div class="mega-card-title">Parts Catalog</div>
+          <div class="mega-card-links"><a href="#hardware">Browse</a></div>
+        </div>
+      </div>
+
+      <div class="mega-sidebar">
+        <a href="#hardware">Shop All</a>
+        <a href="#account">Manage My Order</a>
+        <a href="#contact">Support</a>
       </div>
     </div>
   </div>
@@ -5642,6 +5623,8 @@ Object.values(panelMap).forEach(function(panel) {
   if (!panel) return;
   var dd = panel.querySelector('.mega-dropdown');
   if (dd.querySelector(':scope > .mega-content')) return;
+  var grid = dd.querySelector('.mega-products');
+  if (grid) grid.style.setProperty('--cols', Math.min(4, grid.children.length));
   var wrap = document.createElement('div');
   wrap.className = 'mega-content';
   while (dd.firstChild) wrap.appendChild(dd.firstChild);
