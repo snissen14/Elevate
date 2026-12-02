@@ -74,10 +74,14 @@ body {
 }
 .nav-dropdown-trigger:hover { background: rgba(0,0,0,0.05); }
 
+/* Tesla-style menus: the white sheet unrolls from under the nav, its
+   contents fade in just behind it, and the page behind softly blurs. Moving
+   between menus resizes one sheet instead of closing and reopening. */
 .mega-panel {
+  --mega-ease: cubic-bezier(0.5, 0, 0, 0.75);
   position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0; z-index: 300;
   pointer-events: none; visibility: hidden;
-  transition: visibility 0s linear 0.22s;
+  transition: visibility 0s linear 0.4s;
 }
 .mega-panel.open {
   pointer-events: auto; visibility: visible;
@@ -85,23 +89,35 @@ body {
 }
 
 .mega-backdrop {
-  position: absolute; inset: 0; background: rgba(0,0,0,0.25);
-  opacity: 0; transition: opacity 0.22s ease;
+  position: absolute; inset: 0; background: rgba(0,0,0,0.12);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; transition: opacity 0.4s ease;
 }
 .mega-panel.open .mega-backdrop { opacity: 1; }
 
 .mega-dropdown {
   position: relative; z-index: 1;
-  background: #fff; box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  background: #fff; box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+  height: 0; overflow: hidden;
+  transition: height 0.4s var(--mega-ease);
+}
+.mega-content {
   padding: 48px 0 52px;
-  opacity: 0; transform: translateY(-6px);
-  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.2, 0.7, 0.2, 1);
+  opacity: 0; transform: translateY(-8px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
-.mega-panel.open .mega-dropdown {
-  opacity: 1; transform: translateY(0);
+.mega-panel.open .mega-content {
+  opacity: 1; transform: none;
+  transition: opacity 0.3s ease 0.12s, transform 0.4s var(--mega-ease) 0.08s;
 }
-/* Switching straight from one menu to another swaps without re-animating */
-.mega-panel.mega-swap, .mega-panel.mega-swap .mega-backdrop, .mega-panel.mega-swap .mega-dropdown { transition: none; }
+/* Switching straight from one menu to another keeps the backdrop steady */
+.mega-panel.mega-swap, .mega-panel.mega-swap .mega-backdrop { transition: none; }
+.mega-panel.mega-instant, .mega-panel.mega-instant .mega-dropdown { transition: none !important; }
+/* The open menu's nav link gets Tesla's soft grey pill */
+.nav-dropdown-trigger.mega-active { background: rgba(0,0,0,0.05); }
+@media (prefers-reduced-motion: reduce) {
+  .mega-dropdown, .mega-content, .mega-backdrop { transition: none !important; }
+}
 
 .mega-inner {
   max-width: 1200px; margin: 0 auto; padding: 0 56px;
@@ -3934,7 +3950,6 @@ body {
           <div class="mega-card-links"><a href="#shop">Browse</a></div>
         </div>
       </div>
-</div>
 
       <div class="mega-sidebar">
         <a href="#">Find a Dealer</a>
@@ -4167,6 +4182,8 @@ function showPage(page) {
   document.getElementById('page-contact').classList.toggle('page-hidden', page !== 'contact');
   if (page === 'cart') renderCart();
   document.body.style.background = page === 'home' ? '#000' : '#fff';
+  if (typeof panelMap !== 'undefined' && panelMap) Object.values(panelMap).forEach(function(p) { if (p && p.classList.contains('open')) closePanel(p, true); });
+  if (typeof setActiveTrigger === 'function') setActiveTrigger(null);
   document.getElementById('megaPanel').classList.remove('open');
   document.getElementById('megaPanelLiving').classList.remove('open');
   document.getElementById('megaPanelProtection').classList.remove('open');
@@ -4528,11 +4545,7 @@ document.addEventListener('click', e => {
     if (targetPanel) {
       var isOpen = document.getElementById(targetPanel).classList.contains('open');
       closeAllPanels();
-      if (!isOpen) {
-        var tNav = e.target.closest('nav');
-        if (tNav) document.getElementById(targetPanel).style.top = tNav.getBoundingClientRect().bottom + 'px';
-        document.getElementById(targetPanel).classList.add('open');
-      }
+      if (!isOpen) openPanel(document.getElementById(targetPanel), e.target.closest('[data-toggle-dropdown]'));
     }
     return;
   }
@@ -5521,9 +5534,40 @@ document.addEventListener('click', function(e) {
 var megaTimer = null;
 var panelMap = { 'shop-mega': document.getElementById('megaPanelShop'), resources: document.getElementById('megaPanelResources'), liftsystems: document.getElementById('megaPanel'), wateraccess: document.getElementById('megaPanelLiving'), docking: document.getElementById('megaPanelProtection'), dealers: document.getElementById('megaPanelDealers'), structure: document.getElementById('megaPanelStructure') };
 
+// Wrap each menu's contents so the sheet can animate its height cleanly
+Object.values(panelMap).forEach(function(panel) {
+  if (!panel) return;
+  var dd = panel.querySelector('.mega-dropdown');
+  if (dd.querySelector(':scope > .mega-content')) return;
+  var wrap = document.createElement('div');
+  wrap.className = 'mega-content';
+  while (dd.firstChild) wrap.appendChild(dd.firstChild);
+  dd.appendChild(wrap);
+  dd.addEventListener('transitionend', function(e) {
+    if (e.target === dd && e.propertyName === 'height' && panel.classList.contains('open')) dd.style.height = 'auto';
+  });
+});
+
+function setActiveTrigger(trigger) {
+  document.querySelectorAll('.nav-dropdown-trigger.mega-active').forEach(function(t) { t.classList.remove('mega-active'); });
+  if (trigger) trigger.classList.add('mega-active');
+}
+
+function openPanels() { return Object.values(panelMap).filter(function(p) { return p && p.classList.contains('open'); }); }
+
+function closePanel(panel, instant) {
+  var dd = panel.querySelector('.mega-dropdown');
+  if (instant) panel.classList.add('mega-instant');
+  if (!instant) { dd.style.height = dd.offsetHeight + 'px'; dd.offsetHeight; }
+  panel.classList.remove('open');
+  dd.style.height = '0px';
+  if (instant) { panel.offsetHeight; panel.classList.remove('mega-instant'); }
+}
+
 function closeAllPanels() {
   clearTimeout(megaTimer);
-  Object.values(panelMap).forEach(function(p) { if (p) p.classList.remove('open'); });
+  openPanels().forEach(function(p) { closePanel(p, false); });
+  setActiveTrigger(null);
 }
 
 // The menu stays open while the pointer is on its trigger or on the white
@@ -5531,13 +5575,24 @@ function closeAllPanels() {
 // closes it after a short grace period, so diagonal moves don't flicker.
 function openPanel(panel, trigger) {
   clearTimeout(megaTimer);
+  if (trigger) setActiveTrigger(trigger);
   if (panel.classList.contains('open')) return;
-  var swapping = Object.values(panelMap).some(function(p) { return p.classList.contains('open'); });
-  closeAllPanels();
-  panel.classList.toggle('mega-swap', swapping);
+  var dd = panel.querySelector('.mega-dropdown');
+  var prev = openPanels();
+  // Start the new sheet at the height the previous one was showing, so a
+  // switch between menus reads as one sheet resizing.
+  var startH = prev.length ? prev[0].querySelector('.mega-dropdown').offsetHeight : 0;
+  prev.forEach(function(p) { closePanel(p, true); });
+  panel.classList.toggle('mega-swap', prev.length > 0);
   if (trigger) { var tNav = trigger.closest('nav'); if (tNav) panel.style.top = tNav.getBoundingClientRect().bottom + 'px'; }
+  panel.classList.add('mega-instant');
+  dd.style.height = startH + 'px';
   panel.classList.add('open');
-  if (swapping) requestAnimationFrame(function() { requestAnimationFrame(function() { panel.classList.remove('mega-swap'); }); });
+  var targetH = dd.querySelector('.mega-content').offsetHeight;
+  dd.offsetHeight;
+  panel.classList.remove('mega-instant');
+  dd.style.height = targetH + 'px';
+  if (prev.length) requestAnimationFrame(function() { requestAnimationFrame(function() { panel.classList.remove('mega-swap'); }); });
 }
 
 function scheduleClose(delay) {
