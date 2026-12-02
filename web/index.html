@@ -506,7 +506,7 @@ body {
 .lift-feature { background: #fff; padding: 48px 48px 24px; }
 .lift-feature-card {
   max-width: 2200px; margin: 0 auto; background: #F4F4F4; border-radius: 12px; overflow: hidden;
-  display: grid; grid-template-columns: 1fr 1.5fr; align-items: stretch; min-height: 560px;
+  display: grid; grid-template-columns: 1fr 1.5fr; align-items: stretch;
 }
 .lift-feature-text { padding: 48px; display: flex; flex-direction: column; }
 .lift-feature-text h2 {
@@ -527,11 +527,10 @@ body {
 .lift-btn-dark:hover { background: #000; }
 .lift-btn-light { background: #fff; color: #171A20; }
 .lift-btn-light:hover { background: #E8E8E8; }
-.lift-feature-media { position: relative; min-height: 320px; background: #000; }
+.lift-feature-media { position: relative; aspect-ratio: 16 / 9; align-self: center; background: #F4F4F4; }
 .lift-feature-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 1080px) {
   .lift-feature-card { grid-template-columns: 1fr; min-height: 0; }
-  .lift-feature-media { aspect-ratio: 16 / 9; min-height: 0; }
 }
 @media (max-width: 768px) {
   .lift-feature { padding: 32px 16px 16px; }
@@ -1608,7 +1607,7 @@ body {
         </div>
       </div>
       <div class="lift-feature-media">
-        <video autoplay muted loop playsinline preload="metadata" src="Build%20My%20Boat%20Lift%20(Header).m4v"></video>
+        <video autoplay muted loop playsinline preload="auto" poster="lift-montage-poster.jpg" src="lift-montage.mp4"></video>
       </div>
     </div>
   </section>
