@@ -27,10 +27,10 @@ const CATALOG = {
 //    membership deltas are already in CENTS (matching the source data). ──
 const CFG = {
   models: {
-    'mono':   { name: 'Elevate Mono',   price: 599 },
-    'mono-s': { name: 'Elevate Mono S', price: 615 },
-    'duo':    { name: 'Elevate Duo',    price: 625 },
-    'duo-s':  { name: 'Elevate Duo S',  price: 645 },
+    'mono':   { name: 'Elevate Mono',   price: 699 },
+    'mono-s': { name: 'Elevate Mono S', price: 715 },
+    'duo':    { name: 'Elevate Duo',    price: 725 },
+    'duo-s':  { name: 'Elevate Duo S',  price: 745 },
   },
   memberships: {
     '1year':    { name: '1 Year',   cents: 12999 },
