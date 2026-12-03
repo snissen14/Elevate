@@ -1019,43 +1019,43 @@ body {
 
 /* Social Proof (grid) */
 .sp { background:#fff; padding:24px 48px 72px; }
-.sp-grid { max-width:1800px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:clamp(300px, 25vw, 440px); gap:12px;
-  grid-template-areas: "a b c" "a b d" "e f d" "g h i"; }
-.sp-a{grid-area:a}.sp-b{grid-area:b}.sp-c{grid-area:c}.sp-d{grid-area:d}.sp-e{grid-area:e}.sp-f{grid-area:f}.sp-g{grid-area:g}.sp-h{grid-area:h}.sp-i{grid-area:i}
+.sp-grid { max-width:2200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:clamp(200px, 15vw, 290px); gap:10px;
+  grid-template-areas: "a b c d" "a b e d" "f g e h" "i g j h" "k l j m"; }
+.sp-a{grid-area:a}.sp-b{grid-area:b}.sp-c{grid-area:c}.sp-d{grid-area:d}.sp-e{grid-area:e}.sp-f{grid-area:f}.sp-g{grid-area:g}.sp-h{grid-area:h}.sp-i{grid-area:i}.sp-j{grid-area:j}.sp-k{grid-area:k}.sp-l{grid-area:l}.sp-m{grid-area:m}
 .sp-card { position:relative; overflow:hidden; border-radius:12px; }
 .sp-media { background:#111; color:#fff; }
 .sp-media img, .sp-media video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
 .sp-media:hover img, .sp-media:hover video { transform:scale(1.03); }
 .sp-media::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%); pointer-events:none; }
-.sp-cap { position:absolute; left:32px; right:32px; bottom:28px; z-index:2; }
-.sp-name { font-size:clamp(22px, 1.9vw, 30px); font-weight:600; letter-spacing:-.4px; line-height:1.2; }
-.sp-sub { font-size:14px; margin-top:4px; opacity:.92; }
+.sp-cap { position:absolute; left:22px; right:22px; bottom:20px; z-index:2; }
+.sp-name { font-size:clamp(17px, 1.4vw, 22px); font-weight:600; letter-spacing:-.4px; line-height:1.2; }
+.sp-sub { font-size:13px; margin-top:4px; opacity:.92; }
 .sp-badge { position:absolute; top:14px; left:14px; z-index:2; padding:6px 14px; border-radius:20px; background:rgba(255,255,255,.18); backdrop-filter:blur(6px); font-size:11px; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; }
 .sp-play { position:absolute; top:14px; right:14px; z-index:2; width:36px; height:36px; border-radius:50%; border:0; background:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform .2s; }
 .sp-play:hover { transform:scale(1.08); }
 .sp-play svg { width:16px; height:16px; fill:#000; margin-left:2px; }
 .sp-play.playing svg { margin-left:0; }
-.sp-quote { background:#F4F5F7; padding:32px; display:flex; flex-direction:column; justify-content:space-between; color:#000; }
-.sp-q { font-size:clamp(21px, 1.8vw, 28px); line-height:1.4; letter-spacing:-.3px; }
-.sp-qname { font-size:clamp(21px, 1.8vw, 28px); font-weight:600; letter-spacing:-.3px; }
-.sp-qsub { font-size:14px; margin-top:4px; color:#333; }
+.sp-quote { background:#F4F5F7; padding:24px; display:flex; flex-direction:column; justify-content:space-between; color:#000; }
+.sp-q { font-size:clamp(16px, 1.3vw, 21px); line-height:1.4; letter-spacing:-.3px; }
+.sp-qname { font-size:clamp(16px, 1.3vw, 21px); font-weight:600; letter-spacing:-.3px; }
+.sp-qsub { font-size:13px; margin-top:4px; color:#333; }
 .sp-partners { background:linear-gradient(160deg,#1b2a44 0%,#0c1424 100%); }
 .sp-logos { position:absolute; inset:0 0 70px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; }
-.sp-logos .fb-dunkin { font-size:30px; }
-.sp-amz { font-family:Arial,Helvetica,sans-serif; font-weight:700; font-size:30px; letter-spacing:-1px; color:#fff; }
+.sp-logos .fb-dunkin { font-size:26px; }
+.sp-amz { font-family:Arial,Helvetica,sans-serif; font-weight:700; font-size:26px; letter-spacing:-1px; color:#fff; }
 .sp-bmw { width:48px; height:48px; }
 .sp-actions { display:flex; flex-direction:column; align-items:center; gap:22px; margin-top:22px; }
 .sp-btn { display:inline-block; min-width:174px; padding:17px 34px; border-radius:10px; background:#000; color:#fff; text-align:center; text-decoration:none; font-size:14px; font-weight:700; letter-spacing:2px; text-transform:uppercase; transition:background .2s; }
 .sp-btn:hover { background:#2a2a2a; }
 @media (max-width:900px) {
   .sp { padding:16px 16px 48px; }
-  .sp-grid { grid-template-columns:1fr 1fr; grid-auto-rows:260px; grid-template-areas:"a b" "a b" "c d" "e d" "f g" "h i"; }
+  .sp-grid { grid-template-columns:1fr 1fr; grid-auto-rows:260px; grid-template-columns:1fr 1fr; grid-auto-rows:240px; grid-template-areas:"a b" "a b" "c d" "e d" "e f" "g h" "g h" "i j" "k j" "l m"; }
   .sp-q, .sp-qname { font-size:17px; } .sp-name { font-size:18px; }
 }
 @media (max-width:560px) {
   .sp-grid { grid-template-columns:1fr; grid-auto-rows:auto; grid-template-areas:none; }
   .sp-grid > .sp-card { grid-area:auto; }
-  .sp-media { height:420px; } .sp-quote { min-height:220px; gap:28px; }
+  .sp-media { height:340px; } .sp-quote { min-height:220px; gap:28px; }
 }
 
 /* Build landing page */
@@ -1820,30 +1820,52 @@ body {
       </div>
       <div class="sp-card sp-media sp-d">
         <video muted loop playsinline preload="metadata" src="istockphoto-2155755408-640_adpp_is.mp4#t=0.5"></video>
+        
         <button class="sp-play" type="button" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
         <div class="sp-cap"><div class="sp-name">Born on the Water</div><div class="sp-sub">Built for the Dock</div></div>
       </div>
-      <div class="sp-card sp-quote sp-e">
+      <div class="sp-card sp-media sp-e">
+        <video muted loop playsinline preload="metadata" src="hf_20260722_154035_8f6b7487-9caa-4222-9bdf-59f57c76718f (1).mp4#t=0.5"></video>
+        <span class="sp-badge">New</span>
+        <button class="sp-play" type="button" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <div class="sp-cap"><div class="sp-name">Elevate in Action</div><div class="sp-sub">Raise Your Lift With One Tap</div></div>
+      </div>
+      <div class="sp-card sp-quote sp-f">
         <div class="sp-q">"More than 15,000 waterfront homeowners trust Dock Solutions with their boats."</div>
         <div><div class="sp-qname">15,000+ Customers</div><div class="sp-qsub">And Counting</div></div>
       </div>
-      <div class="sp-card sp-media sp-partners sp-f">
+      <div class="sp-card sp-media sp-partners sp-g">
         <div class="sp-logos"><span class="fb-dunkin">DUNKIN<span>'</span></span><span class="sp-amz">amazon</span><svg viewBox="0 0 24 24" class="sp-bmw" aria-label="BMW"><path fill="#fff" d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 .78C18.196.78 23.219 5.803 23.219 12c0 6.196-5.022 11.219-11.219 11.219C5.803 23.219.781 18.196.781 12S5.804.78 12 .78zm-.678.63c-.33.014-.66.042-.992.078l-.107 2.944a9.95 9.95 0 0 1 .71-.094l.07-1.988-.013-.137.043.13.664 1.489h.606l.664-1.488.04-.131-.01.137.07 1.988c.232.022.473.054.71.094l-.109-2.944a14.746 14.746 0 0 0-.992-.078l-.653 1.625-.023.12-.023-.12-.655-1.625zm6.696 1.824l-1.543 2.428c.195.15.452.371.617.522l1.453-.754.092-.069-.069.094-.752 1.453c.163.175.398.458.53.63l2.43-1.544a16.135 16.135 0 0 0-.46-.568L18.777 6.44l-.105.092.078-.115.68-1.356-.48-.48-1.356.68-.115.078.091-.106 1.018-1.539c-.18-.152-.351-.291-.57-.46zM5.5 3.785c-.36.037-.638.283-1.393 1.125a18.97 18.97 0 0 0-.757.914l2.074 1.967c.687-.76.966-1.042 1.508-1.613.383-.405.6-.87.216-1.317-.208-.242-.558-.295-.85-.175l-.028.01.01-.026a.7.7 0 0 0-.243-.734.724.724 0 0 0-.537-.15zm.006.615c.136-.037.277.06.308.2.032.14-.056.272-.154.382-.22.25-1.031 1.098-1.031 1.098l-.402-.383c.417-.51.861-.974 1.062-1.158a.55.55 0 0 1 .217-.139zM12 4.883a7.114 7.114 0 0 0-7.08 6.388v.002a7.122 7.122 0 0 0 8.516 7.697 7.112 7.112 0 0 0 5.68-6.97A7.122 7.122 0 0 0 12 4.885v-.002zm-5.537.242c.047 0 .096.013.14.043.088.059.128.16.106.26-.026.119-.125.231-.205.318l-1.045 1.12-.42-.4s.787-.832 1.045-1.099c.102-.106.168-.17.238-.205a.331.331 0 0 1 .14-.037zM12 5.818A6.175 6.175 0 0 1 18.182 12H12v6.182A6.175 6.175 0 0 1 5.818 12H12V5.818Z"/></svg></div>
         <div class="sp-cap"><div class="sp-name">Trusted Partner</div><div class="sp-sub">Dunkin&rsquo;, Amazon &amp; BMW</div></div>
       </div>
-      <div class="sp-card sp-media sp-g">
+      <div class="sp-card sp-media sp-h">
+        <img src="More time on water.jpg" alt="" loading="lazy" style="object-position:center">
+        
+        <div class="sp-cap"><div class="sp-name">More Time on the Water</div><div class="sp-sub">Less Time Waiting on Your Lift</div></div>
+      </div>
+      <div class="sp-card sp-quote sp-i">
+        <div class="sp-q">"25+ years of designing, building and installing boat lifts and dock systems."</div>
+        <div><div class="sp-qname">25+ Years</div><div class="sp-qsub">On the Water</div></div>
+      </div>
+      <div class="sp-card sp-media sp-j">
         <img src="team-card.jpg" alt="" loading="lazy" style="object-position:70% center">
         
         <div class="sp-cap"><div class="sp-name">Dock Solutions Team</div><div class="sp-sub">Engineering Every Install</div></div>
       </div>
-      <div class="sp-card sp-quote sp-h">
-        <div class="sp-q">"25+ years of designing, building and installing boat lifts and dock systems."</div>
-        <div><div class="sp-qname">25+ Years</div><div class="sp-qsub">On the Water</div></div>
-      </div>
-      <div class="sp-card sp-media sp-i">
-        <img src="More time on water.jpg" alt="" loading="lazy" style="object-position:center">
+      <div class="sp-card sp-media sp-k">
+        <img src="boat-lift-card.jpg" alt="" loading="lazy" style="object-position:center">
         
-        <div class="sp-cap"><div class="sp-name">More Time on the Water</div><div class="sp-sub">Less Time Waiting on Your Lift</div></div>
+        <div class="sp-cap"><div class="sp-name">Boat Lifts</div><div class="sp-sub">Every Size, Every Shoreline</div></div>
+      </div>
+      <div class="sp-card sp-quote sp-l">
+        <div class="sp-q">"Every Elevate Remote includes 6 months of the Elevate app free."</div>
+        <div><div class="sp-qname">Elevate App</div><div class="sp-qsub">Control, Monitor &amp; Schedule</div></div>
+      </div>
+      <div class="sp-card sp-media sp-m">
+        <video muted loop playsinline preload="metadata" src="istockphoto-2186739185-640_adpp_is.mp4#t=0.5"></video>
+        
+        <button class="sp-play" type="button" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+        <div class="sp-cap"><div class="sp-name">Docks &amp; Boathouses</div><div class="sp-sub">Designed for Waterfront Living</div></div>
       </div>
     </div>
     <div class="sp-actions">
