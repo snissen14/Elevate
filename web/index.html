@@ -940,6 +940,64 @@ body {
 }
 
 
+/* ═══════════════════════════════════
+   PAGE: PRE-ORDER BUNDLES
+   ═══════════════════════════════════ */
+#page-bundles { background: #fff; color: #171A20; font-size: 16px; line-height: 1.4; min-height: 100vh; }
+.bd-media { flex-direction: column; background: radial-gradient(120% 90% at 50% 45%, #FFFFFF 0%, #F2F3F5 60%, #E9EBEE 100%); }
+.bd-media-img { position: relative; z-index: 1; height: min(62%, 460px); width: auto; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.18)); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.bd-media-tag { position: absolute; top: 28px; left: 32px; font-size: 13px; font-weight: 600; letter-spacing: 0.4px; color: #5C5E62; text-transform: uppercase; }
+.bd-glow { position: absolute; z-index: 0; width: 62%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(63,184,160,0.85) 0%, rgba(62,106,225,0.45) 40%, rgba(62,106,225,0) 70%); filter: blur(12px); top: 50%; left: 50%; opacity: 0; transform: translate(-50%, -50%) scale(0.8); transition: opacity 0.6s ease, transform 0.6s ease; pointer-events: none; }
+.bd-glow.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.bd-eyebrow { display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(62,106,225,0.1); color: #3E6AE1; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+.bd-specs { display: grid; grid-template-columns: repeat(3, 1fr); margin: 28px 0 28px; text-align: center; }
+.bd-spec { padding: 0 8px; }
+.bd-spec + .bd-spec { border-left: 1px solid #E8E8E8; }
+.bd-spec-val { font-size: 26px; font-weight: 600; letter-spacing: -0.5px; color: #171A20; line-height: 1.1; }
+.bd-spec-val small { font-size: 14px; font-weight: 500; margin-left: 2px; }
+.bd-spec-label { font-size: 12px; color: #5C5E62; margin-top: 4px; }
+.bd-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #F4F4F4; border-radius: 8px; margin-bottom: 16px; }
+.bd-seg-btn { padding: 10px 12px; border: 0; border-radius: 6px; background: transparent; font: inherit; font-size: 14px; font-weight: 500; color: #5C5E62; cursor: pointer; transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
+.bd-seg-btn.selected { background: #fff; color: #171A20; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+.bd-list { display: flex; flex-direction: column; gap: 10px; }
+.bd-card { position: relative; display: block; width: 100%; text-align: left; padding: 18px 20px; border: 1px solid #D0D1D2; border-radius: 10px; background: #fff; font: inherit; color: inherit; cursor: pointer; transition: border-color 0.15s, background 0.15s, box-shadow 0.2s; }
+.bd-card:hover { border-color: #BABCBE; }
+.bd-card.selected { border-color: #3E6AE1; box-shadow: inset 0 0 0 1px #3E6AE1; background: rgba(62,106,225,0.05); }
+.bd-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.bd-card-name { font-size: 16px; font-weight: 600; }
+.bd-card-price { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.bd-card-row2 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.bd-card-tag { font-size: 13px; color: #5C5E62; }
+.bd-card-was { font-size: 13px; color: #878A8F; text-decoration: line-through; white-space: nowrap; }
+.bd-card-save { display: inline-block; margin-top: 10px; padding: 3px 8px; border-radius: 4px; background: rgba(63,184,160,0.14); color: #1F7F6C; font-size: 12px; font-weight: 600; }
+.bd-badge { position: absolute; top: -10px; right: 16px; padding: 3px 10px; border-radius: 999px; background: #3E6AE1; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+.bd-compare { display: flex; flex-direction: column; }
+.bd-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #F0F0F0; font-size: 14px; transition: opacity 0.25s; }
+.bd-row:last-child { border-bottom: 0; }
+.bd-row-ic { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #3E6AE1; color: #fff; transition: background 0.25s; }
+.bd-row-ic svg { width: 12px; height: 12px; }
+.bd-row-text { flex: 1; }
+.bd-row-sub { display: block; font-size: 12px; color: #878A8F; margin-top: 2px; }
+.bd-row-val { font-size: 13px; color: #878A8F; white-space: nowrap; }
+.bd-row.off { opacity: 0.4; }
+.bd-row.off .bd-row-ic { background: #D0D1D2; }
+.bd-custom { font-size: 14px; color: #5C5E62; }
+.bd-custom a { color: #171A20; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.bd-bar-was { text-decoration: line-through; }
+.bd-bar-save { color: #1F7F6C; font-weight: 600; margin-left: 4px; }
+.cfg-bundle-promo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding: 14px 16px; border-radius: 8px; background: rgba(62,106,225,0.07); color: #171A20; font-size: 14px; text-decoration: none; transition: background 0.15s; }
+.cfg-bundle-promo:hover { background: rgba(62,106,225,0.12); }
+.cfg-bundle-promo strong { color: #3E6AE1; }
+@media (max-width: 1024px) {
+  .bd-media-img { height: 78%; }
+  .bd-media-tag { top: 16px; left: 20px; }
+}
+@media (max-width: 420px) {
+  .bd-spec-val { font-size: 22px; }
+  .bar-label .bd-bar-was { display: none; }
+}
+
+
 /* Build landing page */
 #page-build { background: #0a0a0a; color: #fff; }
 .build-hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 100px 40px 60px; }
@@ -1564,7 +1622,7 @@ body {
 <div id="page-home">
 
   <!-- Promo Banner -->
-  <div id="promoBanner" style="position:fixed; top:0; left:0; right:0; z-index:110; background:#3E6AE1; padding:22px 56px; text-align:center; font-family:'Montserrat', sans-serif; font-size:17px; font-weight:700; line-height:1.4; color:#fff; letter-spacing:0;"><span style="display:inline-block; vertical-align:2px; margin-right:12px; padding:4px 9px; background:#fff; color:#171A20; border-radius:999px; font-size:12px; font-weight:800; line-height:1; letter-spacing:0.3px;">NEW</span>Now Taking Pre-Orders On The New Elevate Boat Lift Remote<a href="#config" style="display:inline-flex; align-items:center; gap:4px; color:#fff; font-weight:500; text-decoration:underline; text-underline-offset:3px; margin-left:10px; white-space:nowrap;">Learn more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px;"><polyline points="9 18 15 12 9 6"/></svg></a><button type="button" data-promo-close aria-label="Close" style="position:absolute; right:20px; top:50%; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; background:none; border:none; color:rgba(255,255,255,0.85); cursor:pointer;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:16px; height:16px;"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div id="promoBanner" style="position:fixed; top:0; left:0; right:0; z-index:110; background:#3E6AE1; padding:22px 56px; text-align:center; font-family:'Montserrat', sans-serif; font-size:17px; font-weight:700; line-height:1.4; color:#fff; letter-spacing:0;"><span style="display:inline-block; vertical-align:2px; margin-right:12px; padding:4px 9px; background:#fff; color:#171A20; border-radius:999px; font-size:12px; font-weight:800; line-height:1; letter-spacing:0.3px;">NEW</span>Now Taking Pre-Orders On The New Elevate Boat Lift Remote<a href="#bundles" style="display:inline-flex; align-items:center; gap:4px; color:#fff; font-weight:500; text-decoration:underline; text-underline-offset:3px; margin-left:10px; white-space:nowrap;">Learn more<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px; height:13px;"><polyline points="9 18 15 12 9 6"/></svg></a><button type="button" data-promo-close aria-label="Close" style="position:absolute; right:20px; top:50%; transform:translateY(-50%); display:flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; background:none; border:none; color:rgba(255,255,255,0.85); cursor:pointer;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="width:16px; height:16px;"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
 
   <!-- Nav -->
   <nav class="home-nav">
@@ -1602,7 +1660,7 @@ body {
           <div style="padding:0 32px; max-width:1500px;">
             <div class="slide-title" style="font-size:clamp(58px, 7.8vw, 115px); font-weight:400; letter-spacing:-1px; line-height:1.08; text-align:left;">Boat Lift Control,<br>Elevated.</div>
             <div class="slide-subtitle" style="margin-top:28px; font-size:22px; line-height:1.6; text-align:left; max-width:760px; color:rgba(255,255,255,0.9);">Meet Elevate. Spend less time operating your boat lift and more time enjoying the water, with intuitive control, personalized lighting, and a design that elevates your waterfront.</div>
-            <div style="margin-top:28px;"><a class="hero-cta-pill" href="#config">Pre Order</a></div>
+            <div style="margin-top:28px;"><a class="hero-cta-pill" href="#bundles">Pre Order</a></div>
           </div>
         </div>
       </div>
@@ -1840,6 +1898,83 @@ body {
 <!-- ════════════════════════════════════════
      PAGE: CONFIGURATOR
      ════════════════════════════════════════ -->
+<!-- ════════════════════════════════════════
+     PAGE: PRE-ORDER BUNDLES (Tesla-style trim picker)
+     ════════════════════════════════════════ -->
+<div id="page-bundles" class="page-hidden">
+
+  <nav class="home-nav" style="position:sticky; top:0;">
+    <div class="home-nav-inner">
+      <a class="home-nav-logo" href="#home"></a>
+      <div class="home-nav-center">
+        <button class="nav-dropdown-trigger" data-toggle-dropdown="liftsystems">Lifts</button>
+        <button class="nav-dropdown-trigger" data-toggle-dropdown="docking">Docking</button>
+        <button class="nav-dropdown-trigger" data-toggle-dropdown="wateraccess">Water Access</button>
+        <button class="nav-dropdown-trigger" data-toggle-dropdown="resources">Resources</button>
+        <a class="nav-dropdown-trigger" href="#hardware" data-toggle-dropdown="shop-mega">Shop</a>
+      </div>
+      <div class="home-nav-right">
+        <div class="nav-search-bar" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span></div>
+        <a href="#account" aria-label="Account" style="color:inherit;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+        <button class="cart-icon-btn" aria-label="Cart" data-cart-toggle><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-badge" id="cartBadge">0</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="cfg-main">
+    <section class="media-panel bd-media">
+      <span class="bd-media-tag" id="bdMediaTag">Signature Bundle</span>
+      <img src="elevate-remote-menu.png" alt="Elevate Remote" class="bd-media-img" id="bdMediaImg">
+      <div class="bd-glow" id="bdGlow"></div>
+    </section>
+
+    <div class="config-panel">
+      <div class="bd-eyebrow">Pre-Order</div>
+      <h1 class="config-title"><span class="elevate-logo-mark"></span> Bundles</h1>
+      <p class="config-subtitle">Everything you need, packaged together at pre-order pricing.</p>
+
+      <div class="bd-specs" id="bdSpecs"></div>
+
+      <div class="bd-seg" role="tablist" aria-label="Lift type">
+        <button type="button" class="bd-seg-btn selected" data-bd-lift="single" role="tab">Single Motor Lift</button>
+        <button type="button" class="bd-seg-btn" data-bd-lift="dual" role="tab">Two Motor Lift</button>
+      </div>
+
+      <div class="bd-list" id="bdList"></div>
+
+      <div class="config-divider"></div>
+
+      <div class="section">
+        <h2 class="section-header">What&rsquo;s Included</h2>
+        <div class="bd-compare" id="bdCompare"></div>
+      </div>
+
+      <div class="config-divider"></div>
+
+      <div class="section">
+        <h2 class="section-header">Transmitter Wristband</h2>
+        <div class="swatch-row" id="bdSwatches"></div>
+        <div class="swatch-label"><span class="swatch-label-name" id="bdSwatchName">Inlet Green</span><span class="swatch-label-price">Included</span></div>
+      </div>
+
+      <div class="config-divider"></div>
+
+      <p class="bd-custom">Prefer to choose each piece yourself? <a href="#config">Build your own Elevate</a></p>
+    </div>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bar-left">
+      <span class="bar-price" id="bdTotal">$1,249</span>
+      <span class="bar-label"><span class="bd-bar-was" id="bdWas">$1,389.98</span> <span class="bd-bar-save" id="bdSave">Save $141</span></span>
+    </div>
+    <div class="bar-right">
+      <button class="btn-blue" data-bundle-checkout>Pre Order Now</button>
+    </div>
+  </div>
+</div>
+
+
 <div id="page-config" class="page-hidden">
 
   <nav class="home-nav" style="position:sticky; top:0;">
@@ -1869,6 +2004,7 @@ body {
       <h1 class="config-title" id="cfgTitle"><span class="elevate-logo-mark"></span> Mono</h1>
       <p class="config-subtitle" id="cfgSubtitle">Remote control system for single motor operated lift</p>
       <p class="config-price-hero">Est. Price: <span id="cfgHeroPrice">$699</span></p>
+      <a class="cfg-bundle-promo" href="#bundles"><span>Save up to <strong>$390</strong> with a pre-order bundle</span><span aria-hidden="true">&rarr;</span></a>
 
       <div class="config-divider"></div>
 
@@ -4209,6 +4345,7 @@ body {
 function showPage(page) {
   document.getElementById('page-home').classList.toggle('page-hidden', page !== 'home');
   document.getElementById('page-config').classList.toggle('page-hidden', page !== 'config');
+  document.getElementById('page-bundles').classList.toggle('page-hidden', page !== 'bundles');
   document.getElementById('page-boatlift').classList.toggle('page-hidden', page !== 'boatlift');
   document.getElementById('page-learn').classList.toggle('page-hidden', page !== 'learn');
   document.getElementById('page-learn-lifts').classList.toggle('page-hidden', page !== 'learn-lifts');
@@ -4238,6 +4375,7 @@ function showPage(page) {
   document.getElementById('megaPanelStructure').classList.remove('open');
   window.scrollTo(0, 0);
   if (page === 'config') render();
+  if (page === 'bundles') renderBundles();
   if (page === 'boatlift') renderLift();
   if (page === 'motors') renderMotor();
   if (page === 'hardware') {
@@ -4315,6 +4453,108 @@ function total() {
 function fmt(n)      { return '$' + n.toLocaleString('en-US'); }
 function fmtCents(n) { return '$' + (n / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function delta(n)    { return n === 0 ? 'Included' : '+' + fmt(n); }
+
+// ── Pre-order bundles (prices must match BUNDLES in worker.js) ──
+const bundles = [
+  { id: 'essential', name: 'Essential', tag: 'Everything you need to get started',
+    s: false, app: '1year', limit: false, led: false, cover: true,
+    price: { single: 829, dual: 855 } },
+  { id: 'signature', name: 'Signature', tag: 'Hands-free docking with auto stop', popular: true,
+    s: true, app: '3year', limit: true, led: false, cover: true,
+    price: { single: 1249, dual: 1279 } },
+  { id: 'ultimate', name: 'Ultimate', tag: 'The complete Elevate experience, lit up',
+    s: true, app: '3year', limit: true, led: true, cover: true,
+    price: { single: 2299, dual: 2329 } },
+];
+const bdState = { bundle: 'signature', lift: 'single', finish: 'inlet' };
+
+function bdModelId(b, lift) { return (lift === 'dual' ? 'duo' : 'mono') + (b.s ? '-s' : ''); }
+function bdListPrice(b, lift) {
+  const m = models.find(x => x.id === bdModelId(b, lift));
+  let t = m.price + motors.find(x => x.id === b.app).delta / 100;
+  if (b.limit) t += limitSwitches.find(x => x.id === 'rotary').price;
+  if (b.led) t += accessories.find(x => x.id === 'led').price;
+  if (b.cover) t += accessories.find(x => x.id === 'cover').price;
+  return Math.round(t * 100) / 100;
+}
+function bdMoney(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+const BD_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const BD_DASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="6" y1="12" x2="18" y2="12"/></svg>';
+
+function renderBundles() {
+  const b = bundles.find(x => x.id === bdState.bundle);
+  const lift = bdState.lift;
+  const m = models.find(x => x.id === bdModelId(b, lift));
+  const price = b.price[lift], list = bdListPrice(b, lift), save = Math.round(list - price);
+
+  document.querySelectorAll('[data-bd-lift]').forEach(el => el.classList.toggle('selected', el.dataset.bdLift === lift));
+
+  document.getElementById('bdList').innerHTML = bundles.map(x => {
+    const xp = x.price[lift], xl = bdListPrice(x, lift);
+    return `<button type="button" class="bd-card${x.id === b.id ? ' selected' : ''}" data-bd-bundle="${x.id}">
+      ${x.popular ? '<span class="bd-badge">Most Popular</span>' : ''}
+      <div class="bd-card-top"><span class="bd-card-name">${x.name}</span><span class="bd-card-price">${bdMoney(xp)}</span></div>
+      <div class="bd-card-row2"><span class="bd-card-tag">${x.tag}</span><span class="bd-card-was">${bdMoney(xl)}</span></div>
+      <span class="bd-card-save">Save ${bdMoney(Math.round(xl - xp))}</span>
+    </button>`;
+  }).join('');
+
+  document.getElementById('bdSpecs').innerHTML = [
+    [bdMoney(save), 'Bundle Savings'],
+    [b.app === '3year' ? '3<small>yrs</small>' : '1<small>yr</small>', 'Elevate App'],
+    [b.limit ? 'Auto' : 'Manual', 'Stop at Top & Bottom'],
+  ].map(([v, l]) => `<div class="bd-spec"><div class="bd-spec-val">${v}</div><div class="bd-spec-label">${l}</div></div>`).join('');
+
+  const rows = [
+    [true, m.name + ' Remote', m.desc, bdMoney(m.price)],
+    [true, (b.app === '3year' ? '3 Years' : '1 Year') + ' Elevate App', 'Control, monitor and schedule your lift from your phone', bdMoney(motors.find(x => x.id === b.app).delta / 100)],
+    [true, 'Remote Cover', 'Silicone cover to protect the keypad', bdMoney(accessories.find(x => x.id === 'cover').price)],
+    [b.limit, 'Auto Stop Limit Switch', 'Stops the lift at the top and bottom automatically', bdMoney(limitSwitches.find(x => x.id === 'rotary').price)],
+    [b.led, 'Underwater LED Kit', 'RGBW multi-color lighting, app-controlled', bdMoney(accessories.find(x => x.id === 'led').price)],
+  ];
+  document.getElementById('bdCompare').innerHTML = rows.map(([on, n, sub, val]) =>
+    `<div class="bd-row${on ? '' : ' off'}"><span class="bd-row-ic">${on ? BD_CHECK : BD_DASH}</span><span class="bd-row-text">${n}<span class="bd-row-sub">${sub}</span></span><span class="bd-row-val">${on ? val : 'Not included'}</span></div>`
+  ).join('');
+
+  document.getElementById('bdSwatches').innerHTML = finishes.map(f =>
+    `<button type="button" class="swatch-btn${f.dark ? ' dark-swatch' : ''}${f.id === bdState.finish ? ' selected' : ''}" style="background:${f.color}" data-bd-finish="${f.id}" aria-label="${f.name}"></button>`).join('');
+  document.getElementById('bdSwatchName').textContent = finishes.find(f => f.id === bdState.finish).name;
+
+  document.getElementById('bdMediaTag').textContent = b.name + ' Bundle';
+  document.getElementById('bdGlow').classList.toggle('on', b.led);
+  document.getElementById('bdTotal').textContent = bdMoney(price);
+  document.getElementById('bdWas').textContent = bdMoney(list);
+  document.getElementById('bdSave').textContent = 'Save ' + bdMoney(save);
+}
+
+document.addEventListener('click', function(e) {
+  const card = e.target.closest('[data-bd-bundle]');
+  if (card) { bdState.bundle = card.dataset.bdBundle; renderBundles(); return; }
+  const lift = e.target.closest('[data-bd-lift]');
+  if (lift) { bdState.lift = lift.dataset.bdLift; renderBundles(); return; }
+  const fin = e.target.closest('[data-bd-finish]');
+  if (fin) { bdState.finish = fin.dataset.bdFinish; renderBundles(); return; }
+  const go = e.target.closest('[data-bundle-checkout]');
+  if (!go) return;
+  const label = go.textContent;
+  go.disabled = true;
+  go.textContent = 'Redirecting to secure checkout…';
+  fetch('/api/checkout', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ bundle: { id: bdState.bundle, lift: bdState.lift, finish: bdState.finish } })
+  })
+  .then(r => r.json().then(d => ({ ok: r.ok, data: d })))
+  .then(res => {
+    if (res.ok && res.data.url) { window.location.href = res.data.url; return; }
+    alert((res.data && res.data.error) || 'Checkout is unavailable right now. Please try again.');
+    go.disabled = false; go.textContent = label;
+  })
+  .catch(() => {
+    alert('Could not reach checkout. Please check your connection and try again.');
+    go.disabled = false; go.textContent = label;
+  });
+});
 
 // ── Render ──
 
@@ -5467,6 +5707,7 @@ window.addEventListener('load', layoutPromoBanner);
 if (location.hash === '#cart') showPage('cart');
 if (location.hash === '#build') showPage('build');
 if (location.hash === '#config') showPage('config');
+if (location.hash === '#bundles') showPage('bundles');
 if (location.hash === '#boatlift') showPage('boatlift');
 if (location.hash === '#learn') showPage('learn');
 if (location.hash === '#learn-lifts') showPage('learn-lifts');

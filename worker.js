@@ -122,6 +122,38 @@ function buildConfigLineItems(config) {
   }] };
 }
 
+// ── Pre-order bundles. Prices in DOLLARS; must match `bundles` in web/index.html.
+//    Each bundle is one line item at the bundle price, with its contents listed. ──
+const BUNDLES = {
+  essential: { name: 'Essential Bundle', s: false, app: '1year', limit: false, led: false,
+               price: { single: 829,  dual: 855 } },
+  signature: { name: 'Signature Bundle', s: true,  app: '3year', limit: true,  led: false,
+               price: { single: 1249, dual: 1279 } },
+  ultimate:  { name: 'Ultimate Bundle',  s: true,  app: '3year', limit: true,  led: true,
+               price: { single: 2299, dual: 2329 } },
+};
+
+function buildBundleLineItems(bundle) {
+  const b = bundle || {};
+  const def = BUNDLES[b.id];
+  if (!def) return { error: 'Invalid bundle selection.' };
+  if (b.lift !== 'single' && b.lift !== 'dual') return { error: 'Invalid lift type.' };
+  const finish = CFG.finishes[b.finish] || CFG.finishes.inlet;
+  const model = CFG.models[(b.lift === 'dual' ? 'duo' : 'mono') + (def.s ? '-s' : '')];
+
+  const parts = [model.name, CFG.memberships[def.app].name + ' Elevate App', 'Remote Cover'];
+  if (def.limit) parts.push(CFG.limitSwitches.rotary.name + ' Auto Stop Limit Switch');
+  if (def.led) parts.push('Underwater LED Kit');
+  parts.push('Wristband: ' + finish.name);
+
+  return { items: [{
+    name: 'Elevate ' + def.name + ' (Pre-Order)',
+    description: parts.join(' · '),
+    amount: def.price[b.lift] * 100,
+    qty: 1,
+  }] };
+}
+
 async function handleCheckout(request, env) {
   // Accept the standard name or the shorthand "Stripe" set in the dashboard.
   const stripeKey = env.STRIPE_SECRET_KEY || env.Stripe || env.STRIPE;
@@ -136,9 +168,11 @@ async function handleCheckout(request, env) {
     return json({ error: 'Invalid request.' }, 400);
   }
 
-  const built = body && body.config
-    ? buildConfigLineItems(body.config)
-    : buildCartLineItems(body && body.items);
+  const built = body && body.bundle
+    ? buildBundleLineItems(body.bundle)
+    : body && body.config
+      ? buildConfigLineItems(body.config)
+      : buildCartLineItems(body && body.items);
   if (built.error) return json({ error: built.error }, 400);
 
   const origin = new URL(request.url).origin;
