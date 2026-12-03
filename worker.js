@@ -126,11 +126,11 @@ function buildConfigLineItems(config) {
 //    Each bundle is one line item at the bundle price, with its contents listed. ──
 const BUNDLES = {
   essential: { name: 'Essential Bundle', s: false, app: '1year', limit: false, led: false,
-               price: { single: 829,  dual: 855 } },
+               price: { single: 779,  dual: 799 } },
   signature: { name: 'Signature Bundle', s: true,  app: '3year', limit: true,  led: false,
-               price: { single: 1249, dual: 1279 } },
+               price: { single: 1099, dual: 1129 } },
   ultimate:  { name: 'Ultimate Bundle',  s: true,  app: '3year', limit: true,  led: true,
-               price: { single: 2299, dual: 2329 } },
+               price: { single: 1899, dual: 1929 } },
 };
 
 function buildBundleLineItems(bundle) {
