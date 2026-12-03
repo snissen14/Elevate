@@ -978,7 +978,13 @@ body {
 .bd-row-ic svg { width: 12px; height: 12px; }
 .bd-row-text { flex: 1; }
 .bd-row-sub { display: block; font-size: 12px; color: #878A8F; margin-top: 2px; }
-.bd-row-val { font-size: 13px; color: #878A8F; white-space: nowrap; }
+.bd-row-val { font-size: 14px; font-weight: 600; color: #171A20; white-space: nowrap; text-align: right; }
+.bd-row-val small { display: block; font-size: 11px; font-weight: 500; color: #878A8F; margin-top: 2px; }
+.bd-compare-head { display: flex; justify-content: space-between; padding: 0 0 8px; border-bottom: 1px solid #E8E8E8; font-size: 11px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #878A8F; }
+.bd-sum { margin-top: 8px; padding: 16px 18px; border-radius: 10px; background: #F7F8FA; font-size: 14px; }
+.bd-sum-row { display: flex; justify-content: space-between; padding: 4px 0; color: #5C5E62; }
+.bd-sum-row.save { color: #1F7F6C; font-weight: 600; }
+.bd-sum-row.total { margin-top: 8px; padding-top: 12px; border-top: 1px solid #E3E5E8; color: #171A20; font-size: 16px; font-weight: 600; }
 .bd-row.off { opacity: 0.4; }
 .bd-row.off .bd-row-ic { background: #D0D1D2; }
 .bd-custom { font-size: 14px; color: #5C5E62; }
@@ -4505,16 +4511,28 @@ function renderBundles() {
     [b.limit ? 'Auto' : 'Manual', 'Stop at Top & Bottom'],
   ].map(([v, l]) => `<div class="bd-spec"><div class="bd-spec-val">${v}</div><div class="bd-spec-label">${l}</div></div>`).join('');
 
+  const rLed = accessories.find(x => x.id === 'led').price;
+  const rCover = accessories.find(x => x.id === 'cover').price;
+  const rLimit = limitSwitches.find(x => x.id === 'rotary').price;
+  const rApp = motors.find(x => x.id === b.app).delta / 100;
   const rows = [
-    [true, m.name + ' Remote', m.desc, bdMoney(m.price)],
-    [true, (b.app === '3year' ? '3 Years' : '1 Year') + ' Elevate App', 'Control, monitor and schedule your lift from your phone', bdMoney(motors.find(x => x.id === b.app).delta / 100)],
-    [true, 'Remote Cover', 'Silicone cover to protect the keypad', bdMoney(accessories.find(x => x.id === 'cover').price)],
-    [b.limit, 'Auto Stop Limit Switch', 'Stops the lift at the top and bottom automatically', bdMoney(limitSwitches.find(x => x.id === 'rotary').price)],
-    [b.led, 'Underwater LED Kit', 'RGBW multi-color lighting, app-controlled', bdMoney(accessories.find(x => x.id === 'led').price)],
+    [true, m.name + ' Remote', m.desc, bdMoney(m.price), m.price],
+    [true, (b.app === '3year' ? '3 Years' : '1 Year') + ' Elevate App', 'Control, monitor and schedule your lift from your phone', bdMoney(rApp), rApp],
+    [true, 'Remote Cover', 'Silicone cover to protect the keypad', bdMoney(rCover), rCover],
+    [b.limit, 'Auto Stop Limit Switch', 'Stops the lift at the top and bottom automatically', bdMoney(rLimit), rLimit],
+    [b.led, 'Underwater LED Kit', 'RGBW multi-color lighting, app-controlled', bdMoney(rLed), rLed],
   ];
-  document.getElementById('bdCompare').innerHTML = rows.map(([on, n, sub, val]) =>
-    `<div class="bd-row${on ? '' : ' off'}"><span class="bd-row-ic">${on ? BD_CHECK : BD_DASH}</span><span class="bd-row-text">${n}<span class="bd-row-sub">${sub}</span></span><span class="bd-row-val">${on ? val : 'Not included'}</span></div>`
-  ).join('');
+  const retailTotal = rows.filter(r => r[0]).reduce((t, r) => t + r[4], 0);
+  document.getElementById('bdCompare').innerHTML =
+    '<div class="bd-compare-head"><span>Item</span><span>Retail Price</span></div>' +
+    rows.map(([on, n, sub, val]) =>
+      `<div class="bd-row${on ? '' : ' off'}"><span class="bd-row-ic">${on ? BD_CHECK : BD_DASH}</span><span class="bd-row-text">${n}<span class="bd-row-sub">${sub}</span></span><span class="bd-row-val">${val}${on ? '' : '<small>Not included</small>'}</span></div>`
+    ).join('') +
+    `<div class="bd-sum">
+      <div class="bd-sum-row"><span>Total retail value</span><span>${bdMoney(Math.round(retailTotal * 100) / 100)}</span></div>
+      <div class="bd-sum-row save"><span>${b.name} bundle savings</span><span>&minus;${bdMoney(Math.round((retailTotal - price) * 100) / 100)}</span></div>
+      <div class="bd-sum-row total"><span>Your bundle price</span><span>${bdMoney(price)}</span></div>
+    </div>`;
 
   document.getElementById('bdSwatches').innerHTML = finishes.map(f =>
     `<button type="button" class="swatch-btn${f.dark ? ' dark-swatch' : ''}${f.id === bdState.finish ? ' selected' : ''}" style="background:${f.color}" data-bd-finish="${f.id}" aria-label="${f.name}"></button>`).join('');
