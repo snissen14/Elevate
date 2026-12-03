@@ -16,7 +16,7 @@ const CATALOG = {
   'Guide Poles':             28000,
   'Wireless Remote Control': 19500,
   'Solar Charging Kit':      38500,
-  'Underwater LED Kit':      47500,
+  'Underwater LED Kit':     129900,
   'Cathodic Protection':     14500,
   'Boat Canopy Frame':      185000,
   'Remote Cover':             4599,
@@ -47,7 +47,7 @@ const CFG = {
     'kels':      { name: 'Kels',       price: 325 },
   },
   accessories: {
-    'led':   { name: 'Underwater LED Kit', price: 375.99 },
+    'led':   { name: 'Underwater LED Kit', price: 1299 },
     'cover': { name: 'Remote Cover',       price: 45.99 },
   },
 };
